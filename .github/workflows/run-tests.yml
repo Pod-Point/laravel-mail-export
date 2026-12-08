@@ -20,6 +20,9 @@ jobs:
             testbench: 8.*
           - laravel: 11.*
             testbench: 9.*
+          - php: 8.3
+            laravel: 12.*
+            testbench: 10.*
 
     name: PHP ${{ matrix.php }} - Laravel ${{ matrix.laravel }}
 
@@ -43,7 +46,10 @@ jobs:
       -   name: Install dependencies
           run: |
             composer require "laravel/framework:${{ matrix.laravel }}" "orchestra/testbench:${{ matrix.testbench }}" --no-interaction --no-update
-            composer update --prefer-dist --no-interaction --no-progress
+            # Composer 2.9+ refuses Laravel 9, 10 and 11 releases with security advisories; older Composer lacks the flag
+            FLAGS=""
+            if composer update --help | grep -q -- "--no-security-blocking"; then FLAGS="--no-security-blocking"; fi
+            composer update --prefer-dist --no-interaction --no-progress $FLAGS
 
       -   name: Execute tests
           run: vendor/bin/phpunit
