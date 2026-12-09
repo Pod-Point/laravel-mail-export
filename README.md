@@ -13,7 +13,7 @@ This can be useful when wanting to store emails sent for archive purposes.
 
 You can install the package via composer:
 
-For Laravel 9.x, 10.x, 11.x, 12.x (requires PHP version 8.2 or higher)
+For Laravel 9.x, 10.x, 11.x, 12.x (requires PHP version 8.2 or higher), and 13.x (requires PHP version 8.3 or higher)
 
 ```bash
 composer require pod-point/laravel-mail-export
